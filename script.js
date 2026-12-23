@@ -1,4 +1,4 @@
-/* Interactive filtering, live search, View More pagination, scroll animations, KPI counters, modal, and theme toggle. */
+/* Interactive filtering, live search, View More pagination, scroll animations, KPI counters, project modal, and resume download modal. */
 (function () {
   const projects = window.PORTFOLIO_PROJECTS || [];
   const grid = document.getElementById('projectsGrid');
@@ -6,35 +6,53 @@
   const viewMoreWrap = document.getElementById('viewMoreWrap');
   const searchInput = document.getElementById('projectSearch');
   const resultCount = document.getElementById('resultCount');
-  const themeBtn = document.getElementById('themeToggle');
   const progressBar = document.getElementById('scrollProgress');
 
   const modalBackdrop = document.getElementById('projectModal');
   const modalBody = document.getElementById('modalBody');
   const modalClose = document.getElementById('modalClose');
 
+  const openResumeModalBtn = document.getElementById('openResumeModalBtn');
+  const resumeModalBackdrop = document.getElementById('resumeModal');
+  const resumeModalClose = document.getElementById('resumeModalClose');
+  const resumeRoleSelect = document.getElementById('resumeRoleSelect');
+  const downloadSelectedResumeBtn = document.getElementById('downloadSelectedResumeBtn');
+  const resumeDownloadHint = document.getElementById('resumeDownloadHint');
+
   const PAGE_SIZE = 6;
   let visibleCount = PAGE_SIZE;
   let activeFilter = 'All';
   let query = '';
 
-  // Theme initialization (default: sleek Red & Black dark theme)
-  const savedTheme = localStorage.getItem('hp_theme_v2');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }
-  const syncThemeLabel = () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    themeBtn.textContent = isLight ? '☾ Dark' : '☀ Light';
-    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  // Resume download modal (bottom button only; top Resume buttons download General directly)
+  const syncResumeDownloadLink = () => {
+    const file = resumeRoleSelect.value;
+    downloadSelectedResumeBtn.setAttribute('href', `./resumes/${file}`);
+    downloadSelectedResumeBtn.setAttribute('download', file);
+    resumeDownloadHint.textContent = 'Public web copy · contact via LinkedIn';
   };
-  syncThemeLabel();
-  themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('hp_theme_v2', next);
-    syncThemeLabel();
-  });
+  const openResumeModal = () => {
+    resumeRoleSelect.value = 'Hariprasanth_T_General.pdf';
+    syncResumeDownloadLink();
+    resumeModalBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+  const closeResumeModal = () => {
+    resumeModalBackdrop.hidden = true;
+    document.body.style.overflow = '';
+  };
+  if (openResumeModalBtn && resumeModalBackdrop) {
+    openResumeModalBtn.addEventListener('click', openResumeModal);
+    resumeModalClose.addEventListener('click', closeResumeModal);
+    resumeModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === resumeModalBackdrop) closeResumeModal();
+    });
+    resumeRoleSelect.addEventListener('change', syncResumeDownloadLink);
+    downloadSelectedResumeBtn.addEventListener('click', () => {
+      const label = resumeRoleSelect.options[resumeRoleSelect.selectedIndex].text;
+      resumeDownloadHint.textContent = `Downloading ${label}…`;
+    });
+  }
 
   // Scroll progress bar
   window.addEventListener(
@@ -158,7 +176,10 @@
     if (e.target === modalBackdrop) closeModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modalBackdrop.hidden) closeModal();
+    if (e.key === 'Escape') {
+      if (!modalBackdrop.hidden) closeModal();
+      if (resumeModalBackdrop && !resumeModalBackdrop.hidden) closeResumeModal();
+    }
   });
 
   const renderProjects = () => {

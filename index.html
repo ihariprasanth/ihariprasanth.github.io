@@ -23,7 +23,7 @@
         <a href="#education">Education</a>
         <a href="#certifications">Certifications</a>
       </nav>
-      <button type="button" id="themeToggle" class="theme-btn">☀ Light</button>
+      <a href="./resumes/Hariprasanth_T_General.pdf" download="Hariprasanth_T_General.pdf" class="nav-resume-btn">Resume ↓</a>
     </div>
   </header>
 
@@ -42,6 +42,7 @@
 
         <div class="cta-row">
           <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+          <a href="./resumes/Hariprasanth_T_General.pdf" download="Hariprasanth_T_General.pdf" class="btn">Resume ↓</a>
           <a href="https://github.com/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
           <a href="https://leetcode.com/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">LeetCode (400+) ↗</a>
@@ -287,7 +288,8 @@
       <h2 style="font-family:var(--font-display);font-size:2rem;margin:0 0 8px">Open to Internship Opportunities</h2>
       <p style="color:var(--ink-soft);margin:0">Tiruppur, Tamil Nadu · Available for Summer &amp; 6-month internships · Open to relocation</p>
       <div class="footer-links">
-        <a href="https://www.linkedin.com/in/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Message on LinkedIn ↗</a>
+        <button type="button" id="openResumeModalBtn" class="btn btn-primary">Download Resume ↓</button>
+        <a href="https://www.linkedin.com/in/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">Message on LinkedIn ↗</a>
         <a href="https://github.com/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
         <a href="https://leetcode.com/ihariprasanth" target="_blank" rel="noopener noreferrer" class="btn">LeetCode ↗</a>
       </div>
@@ -299,6 +301,43 @@
     <div class="modal" role="dialog" aria-modal="true" aria-label="Project details">
       <button type="button" id="modalClose" class="modal-close" aria-label="Close modal">×</button>
       <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="resumeModal" class="modal-backdrop" hidden>
+    <div class="modal resume-modal" role="dialog" aria-modal="true" aria-label="Download Resume">
+      <button type="button" id="resumeModalClose" class="modal-close" aria-label="Close resume modal">×</button>
+      <span class="domain-tag">ATS-Friendly · 1-Page A4 PDF</span>
+      <h3>Download Resume</h3>
+      <p class="resume-modal-desc">Choose the General resume or pick a specific role-tailored version below.</p>
+      <label class="resume-label" for="resumeRoleSelect">Select Resume Version</label>
+      <select id="resumeRoleSelect" class="resume-select">
+        <option value="Hariprasanth_T_General.pdf" selected>General (All Tech Stacks)</option>
+        <option value="Hariprasanth_T_SDE_Intern.pdf">Software Development Engineer (SDE) Intern</option>
+        <option value="Hariprasanth_T_Frontend_Intern.pdf">Frontend Engineering Intern</option>
+        <option value="Hariprasanth_T_Backend_Intern.pdf">Backend Engineering Intern</option>
+        <option value="Hariprasanth_T_Full_Stack_Intern.pdf">Full Stack Engineering Intern</option>
+        <option value="Hariprasanth_T_AI_ML_Intern.pdf">AI / Machine Learning Intern</option>
+        <option value="Hariprasanth_T_Data_Analytics_Intern.pdf">Data Analytics Intern</option>
+        <option value="Hariprasanth_T_Product_Analytics_BI_Intern.pdf">Product Analytics / BI Intern</option>
+        <option value="Hariprasanth_T_Database_SQL_Intern.pdf">Database &amp; SQL Engineering Intern</option>
+        <option value="Hariprasanth_T_Cybersecurity_Intern.pdf">Cybersecurity Intern</option>
+        <option value="Hariprasanth_T_SOC_AppSec_Intern.pdf">SOC / AppSec Analyst Intern</option>
+        <option value="Hariprasanth_T_QA_SDET_Intern.pdf">QA / SDET Intern</option>
+        <option value="Hariprasanth_T_SRE_Observability_Intern.pdf">SRE / Reliability Intern</option>
+        <option value="Hariprasanth_T_Cloud_Engineer_Intern.pdf">Cloud Engineering Intern</option>
+        <option value="Hariprasanth_T_AWS_Intern.pdf">AWS Cloud Intern</option>
+        <option value="Hariprasanth_T_GCP_Intern.pdf">GCP Infrastructure Intern</option>
+        <option value="Hariprasanth_T_DevOps_Intern.pdf">DevOps Engineering Intern</option>
+        <option value="Hariprasanth_T_Network_Engineer_Intern.pdf">Network Engineering Intern</option>
+        <option value="Hariprasanth_T_Python_Developer_Intern.pdf">Python Developer Intern</option>
+        <option value="Hariprasanth_T_Java_Developer_Intern.pdf">Java Developer Intern</option>
+        <option value="Hariprasanth_T_CPP_Systems_Intern.pdf">C / C++ Systems Intern</option>
+      </select>
+      <div class="resume-modal-actions">
+        <a id="downloadSelectedResumeBtn" href="./resumes/Hariprasanth_T_General.pdf" download="Hariprasanth_T_General.pdf" class="btn btn-primary">Download PDF ↓</a>
+        <span id="resumeDownloadHint" class="resume-hint">Public web copy · contact via LinkedIn</span>
+      </div>
     </div>
   </div>
 
