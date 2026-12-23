@@ -308,17 +308,17 @@
   renderPills();
   renderProjects();
 
-  // Typewriter hero name ("HARIPRASANTH T.") with synthesized mechanical keyboard sound (Web Audio API)
+  // Typewriter hero name ("HARIPRASANTH T."): plays once on load/refresh, and erases+retypes on hover
+  const heroNameEl = document.getElementById('heroName');
   const typedNameEl = document.getElementById('typedName');
   const typedDotEl = document.getElementById('typedDot');
-  const soundToggleBtn = document.getElementById('soundToggleBtn');
-  if (typedNameEl && typedDotEl) {
+  if (heroNameEl && typedNameEl && typedDotEl) {
     const FULL_NAME = 'HARIPRASANTH T';
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let audioCtx = null;
     let noiseBuffer = null;
     let typingTimer = null;
-    let autoReplayed = false;
+    let isAnimating = false;
 
     const ensureAudio = () => {
       try {
@@ -339,9 +339,13 @@
       }
     };
 
-    const playKeyClick = (ch) => {
+    const playKeyClick = (ch, isBackspace = false) => {
       const ctx = ensureAudio();
-      if (!ctx || ctx.state !== 'running') return;
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+        if (ctx.state !== 'running') return;
+      }
       const now = ctx.currentTime;
       const isSpace = ch === ' ';
       const isDot = ch === '.';
@@ -352,10 +356,11 @@
       noise.buffer = noiseBuffer;
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime((isSpace ? 1500 : isDot ? 2100 : 2850) * pitchJitter, now);
+      const freq = isBackspace ? 2050 : isSpace ? 1500 : isDot ? 2100 : 2850;
+      filter.frequency.setValueAtTime(freq * pitchJitter, now);
       filter.Q.setValueAtTime(1.8, now);
       const clickGain = ctx.createGain();
-      clickGain.gain.setValueAtTime(isDot ? 0.26 : isSpace ? 0.20 : 0.22, now);
+      clickGain.gain.setValueAtTime(isBackspace ? 0.14 : isDot ? 0.26 : isSpace ? 0.20 : 0.22, now);
       clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
       noise.connect(filter).connect(clickGain).connect(ctx.destination);
       noise.start(now);
@@ -363,89 +368,85 @@
       // Tactile keycap bottom-out thock
       const osc = ctx.createOscillator();
       osc.type = 'triangle';
-      const baseFreq = isSpace ? 115 : isDot ? 135 : 165;
+      const baseFreq = isBackspace ? 128 : isSpace ? 115 : isDot ? 135 : 165;
       osc.frequency.setValueAtTime(baseFreq * pitchJitter, now);
       osc.frequency.exponentialRampToValueAtTime(52, now + 0.038);
       const thockGain = ctx.createGain();
-      thockGain.gain.setValueAtTime(isDot ? 0.22 : 0.14, now);
+      thockGain.gain.setValueAtTime(isBackspace ? 0.10 : isDot ? 0.22 : 0.14, now);
       thockGain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
       osc.connect(thockGain).connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.045);
     };
 
-    const runTypewriter = (withSound) => {
+    const typeForward = () => {
       if (typingTimer) clearTimeout(typingTimer);
-      if (reduceMotion) {
-        typedNameEl.textContent = FULL_NAME;
-        typedDotEl.style.opacity = '1';
-        return;
-      }
       typedNameEl.textContent = '';
       typedDotEl.style.opacity = '0';
-      if (soundToggleBtn) soundToggleBtn.classList.add('active');
-
       let i = 0;
       const step = () => {
         if (i < FULL_NAME.length) {
           const ch = FULL_NAME[i];
           typedNameEl.textContent += ch;
-          if (withSound) playKeyClick(ch);
+          playKeyClick(ch, false);
           i++;
-          const delay = ch === ' ' ? 140 : 68 + Math.random() * 52;
+          const delay = ch === ' ' ? 135 : 68 + Math.random() * 52;
           typingTimer = setTimeout(step, delay);
         } else {
           typedDotEl.style.opacity = '1';
-          if (withSound) playKeyClick('.');
-          if (soundToggleBtn) {
-            soundToggleBtn.classList.remove('active');
-            soundToggleBtn.textContent = '🔊 Replay Type';
-          }
+          playKeyClick('.', false);
+          isAnimating = false;
         }
       };
-      typingTimer = setTimeout(step, 160);
+      typingTimer = setTimeout(step, 140);
     };
 
-    const unlockAndReplay = () => {
+    const eraseAndRetype = () => {
+      if (reduceMotion || isAnimating) return;
+      isAnimating = true;
       const ctx = ensureAudio();
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().then(() => runTypewriter(true)).catch(() => runTypewriter(false));
-      } else {
-        runTypewriter(true);
-      }
-    };
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (typingTimer) clearTimeout(typingTimer);
 
-    if (soundToggleBtn) {
-      soundToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        autoReplayed = true;
-        unlockAndReplay();
-      });
-    }
-
-    // Attempt immediate typing on load (browsers allow sound only after a gesture)
-    const initialCtx = ensureAudio();
-    if (initialCtx && initialCtx.state === 'running') {
-      autoReplayed = true;
-      runTypewriter(true);
-    } else {
-      runTypewriter(false);
-      // Wait for first user gesture anywhere in the hero/page to replay once with mechanical key audio
-      const onFirstGesture = (e) => {
-        if (autoReplayed) return;
-        if (e.target && e.target.closest && e.target.closest('#soundToggleBtn')) return;
-        autoReplayed = true;
-        document.removeEventListener('pointerdown', onFirstGesture);
-        document.removeEventListener('keydown', onFirstGesture);
-        if (window.scrollY < 420) {
-          unlockAndReplay();
+      const eraseStep = () => {
+        if (typedDotEl.style.opacity !== '0') {
+          typedDotEl.style.opacity = '0';
+          playKeyClick('.', true);
+          typingTimer = setTimeout(eraseStep, 38);
+        } else if (typedNameEl.textContent.length > 0) {
+          const current = typedNameEl.textContent;
+          const lastCh = current[current.length - 1];
+          typedNameEl.textContent = current.slice(0, -1);
+          playKeyClick(lastCh, true);
+          typingTimer = setTimeout(eraseStep, 34);
         } else {
-          const ctx = ensureAudio();
-          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+          typeForward();
         }
       };
-      document.addEventListener('pointerdown', onFirstGesture, { passive: true });
-      document.addEventListener('keydown', onFirstGesture, { passive: true });
+      eraseStep();
+    };
+
+    // Silently unlock AudioContext on first interaction (no unwanted replay)
+    const silentUnlock = () => {
+      const ctx = ensureAudio();
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      document.removeEventListener('pointerdown', silentUnlock);
+      document.removeEventListener('keydown', silentUnlock);
+    };
+    document.addEventListener('pointerdown', silentUnlock, { passive: true });
+    document.addEventListener('keydown', silentUnlock, { passive: true });
+
+    // Hover on the name: erase letter-by-letter and re-type with mechanical sound
+    heroNameEl.addEventListener('pointerenter', eraseAndRetype);
+
+    // Run once on initial page load / refresh
+    if (reduceMotion) {
+      typedNameEl.textContent = FULL_NAME;
+      typedDotEl.style.opacity = '1';
+    } else {
+      isAnimating = true;
+      ensureAudio();
+      typeForward();
     }
   }
 
