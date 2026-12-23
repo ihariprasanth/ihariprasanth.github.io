@@ -271,4 +271,17 @@
 
   renderPills();
   renderProjects();
+
+  // Cursor-reactive Liquid Glass specular highlight on all buttons
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const btn = e.target.closest('.btn, .nav-resume-btn, .pill, .action-link, .action-btn, .modal-close');
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      btn.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    },
+    { passive: true }
+  );
 })();
