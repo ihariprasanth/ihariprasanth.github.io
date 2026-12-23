@@ -1,35 +1,84 @@
-/* Interactive filtering, live search, project detail modal, and theme toggle. */
+/* Interactive filtering, live search, View More pagination, scroll animations, KPI counters, modal, and theme toggle. */
 (function () {
   const projects = window.PORTFOLIO_PROJECTS || [];
   const grid = document.getElementById('projectsGrid');
   const filterWrap = document.getElementById('filterPills');
+  const viewMoreWrap = document.getElementById('viewMoreWrap');
   const searchInput = document.getElementById('projectSearch');
   const resultCount = document.getElementById('resultCount');
   const themeBtn = document.getElementById('themeToggle');
+  const progressBar = document.getElementById('scrollProgress');
 
   const modalBackdrop = document.getElementById('projectModal');
   const modalBody = document.getElementById('modalBody');
   const modalClose = document.getElementById('modalClose');
 
-  // Theme initialization
-  const savedTheme = localStorage.getItem('hp_theme');
-  if (savedTheme === 'dark' || savedTheme === 'light') {
+  const PAGE_SIZE = 6;
+  let visibleCount = PAGE_SIZE;
+  let activeFilter = 'All';
+  let query = '';
+
+  // Theme initialization (default: sleek Red & Black dark theme)
+  const savedTheme = localStorage.getItem('hp_theme_v2');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
   const syncThemeLabel = () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = isLight ? '☾ Dark' : '☀ Light';
+    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
   };
   syncThemeLabel();
   themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('hp_theme', next);
+    localStorage.setItem('hp_theme_v2', next);
     syncThemeLabel();
   });
 
-  // Build ordered domain pills with dynamic counts
+  // Scroll progress bar
+  window.addEventListener(
+    'scroll',
+    () => {
+      const h = document.documentElement;
+      const max = Math.max(1, h.scrollHeight - h.clientHeight);
+      progressBar.style.width = `${Math.min(100, (h.scrollTop / max) * 100)}%`;
+    },
+    { passive: true }
+  );
+
+  // Scroll-reveal observer for sections, timeline cards, skill cards, certs
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el, idx) => {
+    el.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+    revealObserver.observe(el);
+  });
+
+  // Animated KPI counter roll-up
+  document.querySelectorAll('.stat-value[data-count]').forEach((el) => {
+    const target = Number(el.getAttribute('data-count'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const dur = 900;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
   const categoryOrder = [
     'All',
     'Live',
@@ -53,9 +102,6 @@
     return projects.filter((p) => p.domain === cat || (p.tags || []).includes(cat)).length;
   };
 
-  let activeFilter = 'All';
-  let query = '';
-
   const esc = (str) =>
     String(str)
       .replaceAll('&', '&amp;')
@@ -75,6 +121,7 @@
     filterWrap.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.getAttribute('data-filter');
+        visibleCount = activeFilter === 'All' ? PAGE_SIZE : projects.length;
         renderPills();
         renderProjects();
       });
@@ -124,24 +171,28 @@
       return hay.includes(q);
     });
 
-    resultCount.textContent = `Showing ${filtered.length} of ${projects.length} projects`;
+    const isSearching = q.length > 0 || activeFilter !== 'All';
+    const shown = isSearching ? filtered : filtered.slice(0, visibleCount);
+
+    resultCount.textContent = `Showing ${shown.length} of ${filtered.length} projects`;
 
     if (filtered.length === 0) {
       grid.innerHTML = `<div class="empty-state">No projects matched “${esc(query)}”. Try clearing the search or picking another domain.</div>`;
+      viewMoreWrap.innerHTML = '';
       return;
     }
 
-    grid.innerHTML = filtered
-      .map((p) => {
-        const liveBadge = p.live ? `<span class="live-tag"><i class="pulse-dot"></i>Live</span>` : '';
+    grid.innerHTML = shown
+      .map((p, idx) => {
+        const liveBadge = p.live ? `<span class="live-tag"><i class="live-dot"></i>Live</span>` : '';
         const liveBtn = p.live
           ? `<a class="action-link live" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`
           : '';
         return `
-          <article class="proj-card">
+          <article class="proj-card" style="animation-delay:${Math.min(idx * 40, 240)}ms">
             <div class="proj-meta">
               <span class="domain-tag">${esc(p.domain)}</span>
-              <span class="badge-row">${liveBadge}</span>
+              ${liveBadge}
             </div>
             <h3>${esc(p.title)}</h3>
             <p class="proj-desc">${esc(p.summary)}</p>
@@ -159,11 +210,37 @@
 
     grid.querySelectorAll('button[data-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        const found = projects.find((x) => x.id === id);
+        const found = projects.find((x) => x.id === btn.getAttribute('data-id'));
         if (found) openModal(found);
       });
     });
+
+    // View More / Show Less buttons (only on All view without active search)
+    if (isSearching || filtered.length <= PAGE_SIZE) {
+      viewMoreWrap.innerHTML = '';
+    } else if (visibleCount < filtered.length) {
+      const remaining = filtered.length - visibleCount;
+      const step = Math.min(PAGE_SIZE, remaining);
+      viewMoreWrap.innerHTML = `
+        <button type="button" id="viewMoreBtn" class="btn btn-primary">View More (+${step} of ${remaining} remaining) ↓</button>
+        <button type="button" id="showAllBtn" class="btn">Show All ${filtered.length}</button>
+      `;
+      document.getElementById('viewMoreBtn').addEventListener('click', () => {
+        visibleCount = Math.min(filtered.length, visibleCount + PAGE_SIZE);
+        renderProjects();
+      });
+      document.getElementById('showAllBtn').addEventListener('click', () => {
+        visibleCount = filtered.length;
+        renderProjects();
+      });
+    } else {
+      viewMoreWrap.innerHTML = `<button type="button" id="showLessBtn" class="btn">Show Less ↑</button>`;
+      document.getElementById('showLessBtn').addEventListener('click', () => {
+        visibleCount = PAGE_SIZE;
+        renderProjects();
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
   };
 
   searchInput.addEventListener('input', (e) => {
