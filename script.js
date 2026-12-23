@@ -308,6 +308,147 @@
   renderPills();
   renderProjects();
 
+  // Typewriter hero name ("HARIPRASANTH T.") with synthesized mechanical keyboard sound (Web Audio API)
+  const typedNameEl = document.getElementById('typedName');
+  const typedDotEl = document.getElementById('typedDot');
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  if (typedNameEl && typedDotEl) {
+    const FULL_NAME = 'HARIPRASANTH T';
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let audioCtx = null;
+    let noiseBuffer = null;
+    let typingTimer = null;
+    let autoReplayed = false;
+
+    const ensureAudio = () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          const len = Math.floor(audioCtx.sampleRate * 0.04);
+          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          }
+        }
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    };
+
+    const playKeyClick = (ch) => {
+      const ctx = ensureAudio();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const isSpace = ch === ' ';
+      const isDot = ch === '.';
+      const pitchJitter = 0.92 + Math.random() * 0.16;
+
+      // Crisp mechanical switch click (short bandpass noise burst)
+      const noise = ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime((isSpace ? 1500 : isDot ? 2100 : 2850) * pitchJitter, now);
+      filter.Q.setValueAtTime(1.8, now);
+      const clickGain = ctx.createGain();
+      clickGain.gain.setValueAtTime(isDot ? 0.26 : isSpace ? 0.20 : 0.22, now);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      noise.connect(filter).connect(clickGain).connect(ctx.destination);
+      noise.start(now);
+
+      // Tactile keycap bottom-out thock
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      const baseFreq = isSpace ? 115 : isDot ? 135 : 165;
+      osc.frequency.setValueAtTime(baseFreq * pitchJitter, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.038);
+      const thockGain = ctx.createGain();
+      thockGain.gain.setValueAtTime(isDot ? 0.22 : 0.14, now);
+      thockGain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+      osc.connect(thockGain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    };
+
+    const runTypewriter = (withSound) => {
+      if (typingTimer) clearTimeout(typingTimer);
+      if (reduceMotion) {
+        typedNameEl.textContent = FULL_NAME;
+        typedDotEl.style.opacity = '1';
+        return;
+      }
+      typedNameEl.textContent = '';
+      typedDotEl.style.opacity = '0';
+      if (soundToggleBtn) soundToggleBtn.classList.add('active');
+
+      let i = 0;
+      const step = () => {
+        if (i < FULL_NAME.length) {
+          const ch = FULL_NAME[i];
+          typedNameEl.textContent += ch;
+          if (withSound) playKeyClick(ch);
+          i++;
+          const delay = ch === ' ' ? 140 : 68 + Math.random() * 52;
+          typingTimer = setTimeout(step, delay);
+        } else {
+          typedDotEl.style.opacity = '1';
+          if (withSound) playKeyClick('.');
+          if (soundToggleBtn) {
+            soundToggleBtn.classList.remove('active');
+            soundToggleBtn.textContent = '🔊 Replay Type';
+          }
+        }
+      };
+      typingTimer = setTimeout(step, 160);
+    };
+
+    const unlockAndReplay = () => {
+      const ctx = ensureAudio();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().then(() => runTypewriter(true)).catch(() => runTypewriter(false));
+      } else {
+        runTypewriter(true);
+      }
+    };
+
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        autoReplayed = true;
+        unlockAndReplay();
+      });
+    }
+
+    // Attempt immediate typing on load (browsers allow sound only after a gesture)
+    const initialCtx = ensureAudio();
+    if (initialCtx && initialCtx.state === 'running') {
+      autoReplayed = true;
+      runTypewriter(true);
+    } else {
+      runTypewriter(false);
+      // Wait for first user gesture anywhere in the hero/page to replay once with mechanical key audio
+      const onFirstGesture = (e) => {
+        if (autoReplayed) return;
+        if (e.target && e.target.closest && e.target.closest('#soundToggleBtn')) return;
+        autoReplayed = true;
+        document.removeEventListener('pointerdown', onFirstGesture);
+        document.removeEventListener('keydown', onFirstGesture);
+        if (window.scrollY < 420) {
+          unlockAndReplay();
+        } else {
+          const ctx = ensureAudio();
+          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        }
+      };
+      document.addEventListener('pointerdown', onFirstGesture, { passive: true });
+      document.addEventListener('keydown', onFirstGesture, { passive: true });
+    }
+  }
+
   // Cursor-reactive Liquid Glass specular highlight on all buttons
   document.addEventListener(
     'pointermove',
