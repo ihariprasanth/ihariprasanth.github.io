@@ -310,30 +310,36 @@
       <span class="domain-tag">ATS-Friendly · 1-Page A4 PDF</span>
       <h3>Download Resume</h3>
       <p class="resume-modal-desc">Choose the General resume or pick a specific role-tailored version below.</p>
-      <label class="resume-label" for="resumeRoleSelect">Select Resume Version</label>
-      <select id="resumeRoleSelect" class="resume-select">
-        <option value="Hariprasanth_T_General.pdf" selected>General (All Tech Stacks)</option>
-        <option value="Hariprasanth_T_SDE_Intern.pdf">Software Development Engineer (SDE) Intern</option>
-        <option value="Hariprasanth_T_Frontend_Intern.pdf">Frontend Engineering Intern</option>
-        <option value="Hariprasanth_T_Backend_Intern.pdf">Backend Engineering Intern</option>
-        <option value="Hariprasanth_T_Full_Stack_Intern.pdf">Full Stack Engineering Intern</option>
-        <option value="Hariprasanth_T_AI_ML_Intern.pdf">AI / Machine Learning Intern</option>
-        <option value="Hariprasanth_T_Data_Analytics_Intern.pdf">Data Analytics Intern</option>
-        <option value="Hariprasanth_T_Product_Analytics_BI_Intern.pdf">Product Analytics / BI Intern</option>
-        <option value="Hariprasanth_T_Database_SQL_Intern.pdf">Database &amp; SQL Engineering Intern</option>
-        <option value="Hariprasanth_T_Cybersecurity_Intern.pdf">Cybersecurity Intern</option>
-        <option value="Hariprasanth_T_SOC_AppSec_Intern.pdf">SOC / AppSec Analyst Intern</option>
-        <option value="Hariprasanth_T_QA_SDET_Intern.pdf">QA / SDET Intern</option>
-        <option value="Hariprasanth_T_SRE_Observability_Intern.pdf">SRE / Reliability Intern</option>
-        <option value="Hariprasanth_T_Cloud_Engineer_Intern.pdf">Cloud Engineering Intern</option>
-        <option value="Hariprasanth_T_AWS_Intern.pdf">AWS Cloud Intern</option>
-        <option value="Hariprasanth_T_GCP_Intern.pdf">GCP Infrastructure Intern</option>
-        <option value="Hariprasanth_T_DevOps_Intern.pdf">DevOps Engineering Intern</option>
-        <option value="Hariprasanth_T_Network_Engineer_Intern.pdf">Network Engineering Intern</option>
-        <option value="Hariprasanth_T_Python_Developer_Intern.pdf">Python Developer Intern</option>
-        <option value="Hariprasanth_T_Java_Developer_Intern.pdf">Java Developer Intern</option>
-        <option value="Hariprasanth_T_CPP_Systems_Intern.pdf">C / C++ Systems Intern</option>
-      </select>
+      <label class="resume-label" id="resumeDropdownLabel">Select Resume Version</label>
+      <div class="glass-dropdown" id="resumeDropdown">
+        <button type="button" id="resumeDropdownTrigger" class="glass-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="resumeDropdownLabel">
+          <span id="resumeDropdownText">General (All Tech Stacks)</span>
+          <svg class="glass-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul id="resumeDropdownMenu" class="glass-dropdown-menu" role="listbox" aria-labelledby="resumeDropdownLabel" hidden>
+          <li role="option" data-value="Hariprasanth_T_General.pdf" aria-selected="true" class="active">General (All Tech Stacks)</li>
+          <li role="option" data-value="Hariprasanth_T_SDE_Intern.pdf" aria-selected="false">Software Development Engineer (SDE) Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Frontend_Intern.pdf" aria-selected="false">Frontend Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Backend_Intern.pdf" aria-selected="false">Backend Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Full_Stack_Intern.pdf" aria-selected="false">Full Stack Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_AI_ML_Intern.pdf" aria-selected="false">AI / Machine Learning Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Data_Analytics_Intern.pdf" aria-selected="false">Data Analytics Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Product_Analytics_BI_Intern.pdf" aria-selected="false">Product Analytics / BI Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Database_SQL_Intern.pdf" aria-selected="false">Database &amp; SQL Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Cybersecurity_Intern.pdf" aria-selected="false">Cybersecurity Intern</li>
+          <li role="option" data-value="Hariprasanth_T_SOC_AppSec_Intern.pdf" aria-selected="false">SOC / AppSec Analyst Intern</li>
+          <li role="option" data-value="Hariprasanth_T_QA_SDET_Intern.pdf" aria-selected="false">QA / SDET Intern</li>
+          <li role="option" data-value="Hariprasanth_T_SRE_Observability_Intern.pdf" aria-selected="false">SRE / Reliability Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Cloud_Engineer_Intern.pdf" aria-selected="false">Cloud Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_AWS_Intern.pdf" aria-selected="false">AWS Cloud Intern</li>
+          <li role="option" data-value="Hariprasanth_T_GCP_Intern.pdf" aria-selected="false">GCP Infrastructure Intern</li>
+          <li role="option" data-value="Hariprasanth_T_DevOps_Intern.pdf" aria-selected="false">DevOps Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Network_Engineer_Intern.pdf" aria-selected="false">Network Engineering Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Python_Developer_Intern.pdf" aria-selected="false">Python Developer Intern</li>
+          <li role="option" data-value="Hariprasanth_T_Java_Developer_Intern.pdf" aria-selected="false">Java Developer Intern</li>
+          <li role="option" data-value="Hariprasanth_T_CPP_Systems_Intern.pdf" aria-selected="false">C / C++ Systems Intern</li>
+        </ul>
+      </div>
       <div class="resume-modal-actions">
         <a id="downloadSelectedResumeBtn" href="./resumes/Hariprasanth_T_General.pdf" download="Hariprasanth_T_General.pdf" class="btn btn-primary">Download PDF ↓</a>
         <span id="resumeDownloadHint" class="resume-hint">Public web copy · contact via LinkedIn</span>
