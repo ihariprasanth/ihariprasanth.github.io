@@ -18,39 +18,90 @@
   const resumeDropdown = document.getElementById('resumeDropdown');
   const resumeDropdownTrigger = document.getElementById('resumeDropdownTrigger');
   const resumeDropdownText = document.getElementById('resumeDropdownText');
+  const resumeDropdownPanel = document.getElementById('resumeDropdownPanel');
+  const resumeSearchInput = document.getElementById('resumeSearchInput');
   const resumeDropdownMenu = document.getElementById('resumeDropdownMenu');
   const downloadSelectedResumeBtn = document.getElementById('downloadSelectedResumeBtn');
   const resumeDownloadHint = document.getElementById('resumeDownloadHint');
+  const resumeModeTabs = Array.from(document.querySelectorAll('.mode-tab[data-resume-mode]'));
+  const allResumes = window.PORTFOLIO_RESUMES || [];
 
   const PAGE_SIZE = 6;
   let visibleCount = PAGE_SIZE;
   let activeFilter = 'All';
   let query = '';
+  let resumeMode = 'all';
+  let resumeSearch = '';
   let selectedResumeFile = 'Hariprasanth_T_General.pdf';
   let selectedResumeLabel = 'General (All Tech Stacks)';
 
-  // Custom Liquid Glass dropdown inside bottom Resume modal (zero native double-arrow issues)
+  const escSimple = (s) =>
+    String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
   const syncResumeDownloadLink = () => {
     downloadSelectedResumeBtn.setAttribute('href', `./resumes/${selectedResumeFile}`);
     downloadSelectedResumeBtn.setAttribute('download', selectedResumeFile);
     resumeDropdownText.textContent = selectedResumeLabel;
     resumeDownloadHint.textContent = 'Public web copy · contact via LinkedIn';
-    resumeDropdownMenu.querySelectorAll('li').forEach((li) => {
-      const isAct = li.getAttribute('data-value') === selectedResumeFile;
-      li.classList.toggle('active', isAct);
-      li.setAttribute('aria-selected', String(isAct));
+  };
+
+  const renderResumeMenu = () => {
+    if (!resumeDropdownMenu) return;
+    const q = resumeSearch.trim().toLowerCase();
+    const list = allResumes.filter((item) => {
+      const modeOk = resumeMode === 'all' || item.category === resumeMode || item.category === 'general';
+      if (!modeOk) return false;
+      if (!q) return true;
+      return `${item.label} ${item.companies} ${item.category}`.toLowerCase().includes(q);
+    });
+    if (list.length === 0) {
+      resumeDropdownMenu.innerHTML = `<li class="empty-opt">No matching resumes found</li>`;
+      return;
+    }
+    resumeDropdownMenu.innerHTML = list
+      .map((item) => {
+        const isAct = item.file === selectedResumeFile;
+        const badgeText = item.category === 'intern' ? 'Intern' : item.category === 'job' ? 'Full-Time' : 'General';
+        return `<li role="option" data-value="${escSimple(item.file)}" data-label="${escSimple(item.label)}" aria-selected="${isAct}" class="${isAct ? 'active' : ''}">
+          <span class="opt-top"><span>${escSimple(item.label)}</span><span class="opt-badge ${escSimple(item.category)}">${badgeText}</span></span>
+          <span class="opt-cos">${escSimple(item.companies)}</span>
+        </li>`;
+      })
+      .join('');
+    resumeDropdownMenu.querySelectorAll('li[data-value]').forEach((li) => {
+      li.addEventListener('click', () => {
+        selectedResumeFile = li.getAttribute('data-value');
+        selectedResumeLabel = li.getAttribute('data-label');
+        syncResumeDownloadLink();
+        renderResumeMenu();
+        closeDropdown();
+      });
     });
   };
+
   const closeDropdown = () => {
-    if (!resumeDropdownMenu) return;
-    resumeDropdownMenu.hidden = true;
+    if (!resumeDropdownPanel) return;
+    resumeDropdownPanel.hidden = true;
     resumeDropdownTrigger.setAttribute('aria-expanded', 'false');
   };
   const openResumeModal = () => {
+    resumeMode = 'all';
+    resumeSearch = '';
+    if (resumeSearchInput) resumeSearchInput.value = '';
+    resumeModeTabs.forEach((b) => {
+      const active = b.getAttribute('data-resume-mode') === 'all';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
     selectedResumeFile = 'Hariprasanth_T_General.pdf';
     selectedResumeLabel = 'General (All Tech Stacks)';
     closeDropdown();
     syncResumeDownloadLink();
+    renderResumeMenu();
     resumeModalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
   };
@@ -68,16 +119,33 @@
     });
     resumeDropdownTrigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      const willOpen = resumeDropdownMenu.hidden;
-      resumeDropdownMenu.hidden = !willOpen;
+      const willOpen = resumeDropdownPanel.hidden;
+      resumeDropdownPanel.hidden = !willOpen;
       resumeDropdownTrigger.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen && resumeSearchInput) {
+        renderResumeMenu();
+        resumeSearchInput.focus();
+      }
     });
-    resumeDropdownMenu.querySelectorAll('li').forEach((li) => {
-      li.addEventListener('click', () => {
-        selectedResumeFile = li.getAttribute('data-value');
-        selectedResumeLabel = li.textContent.trim();
-        syncResumeDownloadLink();
-        closeDropdown();
+    if (resumeSearchInput) {
+      resumeSearchInput.addEventListener('input', (e) => {
+        resumeSearch = e.target.value;
+        renderResumeMenu();
+      });
+    }
+    resumeModeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        resumeMode = tab.getAttribute('data-resume-mode');
+        resumeModeTabs.forEach((b) => {
+          const active = b === tab;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderResumeMenu();
+        if (resumeDropdownPanel.hidden) {
+          resumeDropdownPanel.hidden = false;
+          resumeDropdownTrigger.setAttribute('aria-expanded', 'true');
+        }
       });
     });
     downloadSelectedResumeBtn.addEventListener('click', () => {
@@ -208,7 +276,7 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (resumeDropdownMenu && !resumeDropdownMenu.hidden) {
+      if (resumeDropdownPanel && !resumeDropdownPanel.hidden) {
         closeDropdown();
       } else if (!modalBackdrop.hidden) {
         closeModal();

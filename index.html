@@ -331,39 +331,24 @@
   <div id="resumeModal" class="modal-backdrop" hidden>
     <div class="modal resume-modal" role="dialog" aria-modal="true" aria-label="Download Resume">
       <button type="button" id="resumeModalClose" class="modal-close" aria-label="Close resume modal">×</button>
-      <span class="domain-tag">ATS-Friendly · 1-Page A4 PDF</span>
+      <span class="domain-tag">ATS-Friendly · 73 Versions · 1-Page A4 PDF</span>
       <h3>Download Resume</h3>
-      <p class="resume-modal-desc">Choose the General resume or pick a specific role-tailored version below.</p>
+      <p class="resume-modal-desc">Choose <strong>Internship</strong> or <strong>Full-Time / Job</strong> (zero &ldquo;Intern&rdquo; title), or search by role or company.</p>
+      <div class="resume-mode-tabs" role="tablist" aria-label="Resume variant filter">
+        <button type="button" class="mode-tab active" data-resume-mode="all" role="tab" aria-selected="true">All (73)</button>
+        <button type="button" class="mode-tab" data-resume-mode="intern" role="tab" aria-selected="false">Internship (36)</button>
+        <button type="button" class="mode-tab" data-resume-mode="job" role="tab" aria-selected="false">Full-Time / Job (36)</button>
+      </div>
       <label class="resume-label" id="resumeDropdownLabel">Select Resume Version</label>
       <div class="glass-dropdown" id="resumeDropdown">
         <button type="button" id="resumeDropdownTrigger" class="glass-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="resumeDropdownLabel">
           <span id="resumeDropdownText">General (All Tech Stacks)</span>
           <svg class="glass-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <ul id="resumeDropdownMenu" class="glass-dropdown-menu" role="listbox" aria-labelledby="resumeDropdownLabel" hidden>
-          <li role="option" data-value="Hariprasanth_T_General.pdf" aria-selected="true" class="active">General (All Tech Stacks)</li>
-          <li role="option" data-value="Hariprasanth_T_SDE_Intern.pdf" aria-selected="false">Software Development Engineer (SDE) Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Frontend_Intern.pdf" aria-selected="false">Frontend Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Backend_Intern.pdf" aria-selected="false">Backend Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Full_Stack_Intern.pdf" aria-selected="false">Full Stack Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_AI_ML_Intern.pdf" aria-selected="false">AI / Machine Learning Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Data_Analytics_Intern.pdf" aria-selected="false">Data Analytics Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Product_Analytics_BI_Intern.pdf" aria-selected="false">Product Analytics / BI Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Database_SQL_Intern.pdf" aria-selected="false">Database &amp; SQL Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Cybersecurity_Intern.pdf" aria-selected="false">Cybersecurity Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Data_Center_Security_Intern.pdf" aria-selected="false">Data Center Security Intern</li>
-          <li role="option" data-value="Hariprasanth_T_SOC_AppSec_Intern.pdf" aria-selected="false">SOC / AppSec Analyst Intern</li>
-          <li role="option" data-value="Hariprasanth_T_QA_SDET_Intern.pdf" aria-selected="false">QA / SDET Intern</li>
-          <li role="option" data-value="Hariprasanth_T_SRE_Observability_Intern.pdf" aria-selected="false">SRE / Reliability Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Cloud_Engineer_Intern.pdf" aria-selected="false">Cloud Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_AWS_Intern.pdf" aria-selected="false">AWS Cloud Intern</li>
-          <li role="option" data-value="Hariprasanth_T_GCP_Intern.pdf" aria-selected="false">GCP Infrastructure Intern</li>
-          <li role="option" data-value="Hariprasanth_T_DevOps_Intern.pdf" aria-selected="false">DevOps Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Network_Engineer_Intern.pdf" aria-selected="false">Network Engineering Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Python_Developer_Intern.pdf" aria-selected="false">Python Developer Intern</li>
-          <li role="option" data-value="Hariprasanth_T_Java_Developer_Intern.pdf" aria-selected="false">Java Developer Intern</li>
-          <li role="option" data-value="Hariprasanth_T_CPP_Systems_Intern.pdf" aria-selected="false">C / C++ Systems Intern</li>
-        </ul>
+        <div id="resumeDropdownPanel" class="glass-dropdown-panel" hidden>
+          <input id="resumeSearchInput" class="glass-dropdown-search" type="search" placeholder="Search role or company (Amazon, Zoho, TCS, Cloud, QA…)" aria-label="Search resumes" />
+          <ul id="resumeDropdownMenu" class="glass-dropdown-menu" role="listbox" aria-labelledby="resumeDropdownLabel"></ul>
+        </div>
       </div>
       <div class="resume-modal-actions">
         <a id="downloadSelectedResumeBtn" href="./resumes/Hariprasanth_T_General.pdf" download="Hariprasanth_T_General.pdf" class="btn btn-primary">Download PDF ↓</a>
@@ -373,6 +358,7 @@
   </div>
 
   <script src="./projects-data.js"></script>
+  <script src="./resumes-data.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
