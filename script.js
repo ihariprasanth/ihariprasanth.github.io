@@ -715,4 +715,34 @@
     renderLcMenu();
     renderHeatmap(selectedKey);
   }
+
+  // Mobile navigation drawer toggle (<= 860px)
+  const mobileNavToggle = document.getElementById('mobileNavToggle');
+  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+  if (mobileNavToggle && mobileNavDrawer) {
+    const closeMobileNav = () => {
+      mobileNavDrawer.hidden = true;
+      mobileNavToggle.setAttribute('aria-expanded', 'false');
+    };
+    mobileNavToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = mobileNavDrawer.hidden;
+      mobileNavDrawer.hidden = !willOpen;
+      mobileNavToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+    mobileNavDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', closeMobileNav);
+    });
+    document.addEventListener('click', (e) => {
+      if (!mobileNavDrawer.hidden && !mobileNavDrawer.contains(e.target) && !mobileNavToggle.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) closeMobileNav();
+    }, { passive: true });
+  }
 })();
