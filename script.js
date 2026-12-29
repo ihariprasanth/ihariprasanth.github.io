@@ -530,4 +530,189 @@
     },
     { passive: true }
   );
+
+  // ===== LeetCode-Exact Monthly Submission Heatmap (Red Theme) =====
+  const lcData = window.LEETCODE_DATA;
+  const lcMonthsEl = document.getElementById('lcMonths');
+  if (lcData && lcData.calendars && lcMonthsEl) {
+    const lcTotalCount = document.getElementById('lcTotalCount');
+    const lcPeriodText = document.getElementById('lcPeriodText');
+    const lcActiveDays = document.getElementById('lcActiveDays');
+    const lcMaxStreak = document.getElementById('lcMaxStreak');
+    const lcYearTrigger = document.getElementById('lcYearTrigger');
+    const lcYearLabel = document.getElementById('lcYearLabel');
+    const lcYearMenu = document.getElementById('lcYearMenu');
+    const lcDropdown = document.getElementById('lcDropdown');
+    const lcSolvedBadges = document.getElementById('lcSolvedBadges');
+    const lcUpdatedAt = document.getElementById('lcUpdatedAt');
+    const lcTooltip = document.getElementById('lcTooltip');
+
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const isoUtc = (d) => `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+    const parseIsoUtc = (s) => {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    };
+    const fmtDisplay = (d) => `${MONTH_SHORT[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+    const levelFor = (count) => {
+      if (count <= 0) return 0;
+      if (count === 1) return 1;
+      if (count === 2) return 2;
+      if (count <= 5) return 3;
+      return 4;
+    };
+
+    const availableKeys = ['current', ...[...(lcData.activeYears || [])].sort((a, b) => b - a).map(String)]
+      .filter((k) => Boolean(lcData.calendars[k]));
+    let selectedKey = 'current';
+
+    if (lcData.solved && lcSolvedBadges) {
+      const { all = 0, easy = 0, medium = 0, hard = 0 } = lcData.solved;
+      lcSolvedBadges.innerHTML =
+        `<span><strong style="color:#f6f6f8">${all}</strong> Solved</span>` +
+        `<span class="lc-diff-easy">Easy ${easy}</span>` +
+        `<span class="lc-diff-med">Med ${medium}</span>` +
+        `<span class="lc-diff-hard">Hard ${hard}</span>`;
+    }
+    if (lcData.updatedAt && lcUpdatedAt) {
+      const u = new Date(lcData.updatedAt);
+      if (!Number.isNaN(u.getTime())) {
+        lcUpdatedAt.textContent = `Synced ${fmtDisplay(u)}`;
+      }
+    }
+
+    const hideTooltip = () => {
+      if (lcTooltip) lcTooltip.hidden = true;
+    };
+
+    const showTooltip = (cell) => {
+      if (!lcTooltip) return;
+      const count = Number(cell.dataset.count || 0);
+      const dateText = cell.dataset.dateLabel || '';
+      const word = count === 0 ? 'No submissions' : `${count} submission${count === 1 ? '' : 's'}`;
+      lcTooltip.innerHTML = `<strong>${escSimple(word)}</strong> on ${escSimple(dateText)}`;
+      lcTooltip.hidden = false;
+      const rect = cell.getBoundingClientRect();
+      const half = lcTooltip.offsetWidth / 2;
+      const left = Math.max(half + 10, Math.min(window.innerWidth - half - 10, rect.left + rect.width / 2));
+      lcTooltip.style.left = `${left}px`;
+      lcTooltip.style.top = `${rect.top}px`;
+    };
+
+    const closeLcMenu = () => {
+      if (!lcYearMenu || !lcYearTrigger) return;
+      lcYearMenu.hidden = true;
+      lcYearTrigger.setAttribute('aria-expanded', 'false');
+    };
+
+    const renderLcMenu = () => {
+      if (!lcYearMenu) return;
+      lcYearMenu.innerHTML = availableKeys
+        .map((k) => {
+          const label = k === 'current' ? 'Current' : k;
+          const active = k === selectedKey;
+          return `<li role="option" data-lc-year="${escSimple(k)}" aria-selected="${active}" class="${active ? 'active' : ''}">${escSimple(label)}</li>`;
+        })
+        .join('');
+      lcYearMenu.querySelectorAll('li[data-lc-year]').forEach((li) => {
+        li.addEventListener('click', () => {
+          selectedKey = li.getAttribute('data-lc-year');
+          renderHeatmap(selectedKey);
+          renderLcMenu();
+          closeLcMenu();
+        });
+      });
+    };
+
+    const renderHeatmap = (key) => {
+      const cal = lcData.calendars[key];
+      if (!cal) return;
+      hideTooltip();
+
+      lcTotalCount.textContent = Number(cal.totalSubmissions || 0).toLocaleString();
+      lcPeriodText.textContent = key === 'current'
+        ? 'submissions in the past one year'
+        : `submissions in ${key}`;
+      lcActiveDays.textContent = String(cal.totalActiveDays ?? 0);
+      lcMaxStreak.textContent = String(cal.maxStreak ?? 0);
+      lcYearLabel.textContent = key === 'current' ? 'Current' : key;
+
+      const start = parseIsoUtc(cal.start);
+      const end = parseIsoUtc(cal.end);
+      const daysMap = cal.days || {};
+
+      // Group real calendar dates by YYYY-MM into LeetCode-style separate monthly blocks
+      const months = [];
+      let cursor = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+      const lastMonth = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 1));
+
+      while (cursor <= lastMonth) {
+        const y = cursor.getUTCFullYear();
+        const m = cursor.getUTCMonth();
+        const firstDay = new Date(Date.UTC(y, m, 1));
+        const lastDay = new Date(Date.UTC(y, m + 1, 0));
+        const winStart = firstDay < start ? start : firstDay;
+        const winEnd = lastDay > end ? end : lastDay;
+
+        if (winStart <= winEnd) {
+          const cells = [];
+          const leadSpacers = winStart.getUTCDay(); // 0=Sun..6=Sat
+          for (let s = 0; s < leadSpacers; s++) {
+            cells.push(`<span class="lc-cell spacer" aria-hidden="true"></span>`);
+          }
+          for (let d = new Date(winStart.getTime()); d <= winEnd; d.setUTCDate(d.getUTCDate() + 1)) {
+            const iso = isoUtc(d);
+            const cnt = Number(daysMap[iso] || 0);
+            const lvl = levelFor(cnt);
+            const dateLabel = fmtDisplay(d);
+            cells.push(
+              `<span class="lc-cell" data-level="${lvl}" data-count="${cnt}" data-date="${iso}" data-date-label="${escSimple(dateLabel)}" tabindex="0" aria-label="${cnt} submission${cnt === 1 ? '' : 's'} on ${escSimple(dateLabel)}"></span>`
+            );
+          }
+          months.push(
+            `<div class="lc-month"><div class="lc-grid">${cells.join('')}</div><span class="lc-month-label">${MONTH_SHORT[m]}</span></div>`
+          );
+        }
+        cursor = new Date(Date.UTC(y, m + 1, 1));
+      }
+
+      lcMonthsEl.innerHTML = months.join('');
+    };
+
+    lcMonthsEl.addEventListener('pointerover', (e) => {
+      const cell = e.target.closest('.lc-cell:not(.spacer)');
+      if (cell) showTooltip(cell);
+    });
+    lcMonthsEl.addEventListener('pointerout', (e) => {
+      const cell = e.target.closest('.lc-cell:not(.spacer)');
+      if (cell) hideTooltip();
+    });
+    lcMonthsEl.addEventListener('focusin', (e) => {
+      const cell = e.target.closest('.lc-cell:not(.spacer)');
+      if (cell) showTooltip(cell);
+    });
+    lcMonthsEl.addEventListener('focusout', hideTooltip);
+    window.addEventListener('scroll', hideTooltip, { passive: true });
+    const scrollBox = lcMonthsEl.closest('.lc-calendar-scroll');
+    if (scrollBox) scrollBox.addEventListener('scroll', hideTooltip, { passive: true });
+
+    if (lcYearTrigger && lcYearMenu) {
+      lcYearTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = lcYearMenu.hidden;
+        lcYearMenu.hidden = !open;
+        lcYearTrigger.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => {
+        if (lcDropdown && !lcDropdown.contains(e.target)) closeLcMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLcMenu();
+      });
+    }
+
+    renderLcMenu();
+    renderHeatmap(selectedKey);
+  }
 })();

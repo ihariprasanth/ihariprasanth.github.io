@@ -18,6 +18,7 @@
       <a href="#top" class="brand"><span class="brand-mark"></span>HARIPRASANTH T</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
+        <a href="#leetcode">LeetCode</a>
         <a href="#experience">Internships</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
@@ -73,6 +74,64 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="leetcode" class="section lc-section reveal">
+      <div class="container">
+        <div class="lc-card" aria-label="LeetCode submission heatmap">
+          <div class="lc-header">
+            <div class="lc-title-row">
+              <span id="lcTotalCount" class="lc-total-num">—</span>
+              <span id="lcPeriodText" class="lc-period-text">submissions in the past one year</span>
+              <span class="lc-info-wrap" tabindex="0" aria-label="Submission calendar uses UTC dates synced from LeetCode public profile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span class="lc-info-tip">UTC submission dates from LeetCode public profile (@ihariprasanth)</span>
+              </span>
+            </div>
+
+            <div class="lc-meta-row">
+              <span class="lc-meta-item">Total active days: <strong id="lcActiveDays">—</strong></span>
+              <span class="lc-meta-item">Max streak: <strong id="lcMaxStreak">—</strong></span>
+              <div class="lc-dropdown" id="lcDropdown">
+                <button type="button" id="lcYearTrigger" class="lc-year-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="lcYearLabel">Current</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <ul id="lcYearMenu" class="lc-year-menu" role="listbox" hidden></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-calendar-scroll">
+            <div id="lcMonths" class="lc-months" role="img" aria-label="Monthly submission heatmap grid"></div>
+          </div>
+
+          <div class="lc-footer">
+            <div class="lc-solved-row">
+              <a href="https://leetcode.com/ihariprasanth" target="_blank" rel="noopener noreferrer" class="lc-profile-link">
+                <span class="lc-brand-dot" aria-hidden="true"></span>
+                <span>leetcode.com/ihariprasanth ↗</span>
+              </a>
+              <span id="lcSolvedBadges" class="lc-solved-badges"></span>
+              <span id="lcUpdatedAt" class="lc-updated"></span>
+            </div>
+            <div class="lc-legend" aria-hidden="true">
+              <span>Less</span>
+              <span class="lc-cell" data-level="0"></span>
+              <span class="lc-cell" data-level="1"></span>
+              <span class="lc-cell" data-level="2"></span>
+              <span class="lc-cell" data-level="3"></span>
+              <span class="lc-cell" data-level="4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="lcTooltip" class="lc-tooltip" role="tooltip" hidden></div>
     </section>
 
     <section id="projects" class="section reveal">
@@ -359,6 +418,7 @@
 
   <script src="./projects-data.js"></script>
   <script src="./resumes-data.js"></script>
+  <script src="./leetcode-data.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

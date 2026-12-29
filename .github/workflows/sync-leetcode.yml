@@ -1,0 +1,31 @@
+name: Sync LeetCode Heatmap
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-leetcode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest public LeetCode calendar
+        run: python scripts/fetch_leetcode.py
+      - name: Commit updated heatmap data if changed
+        run: |
+          if [ -n "$(git status --porcelain leetcode-data.js)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add leetcode-data.js
+            git commit -m "chore: sync LeetCode submission heatmap"
+            git push
+          else
+            echo "No LeetCode heatmap changes."
+          fi
