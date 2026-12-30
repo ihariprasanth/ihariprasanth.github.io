@@ -1,6 +1,6 @@
 window.LEETCODE_DATA = {
   "username": "ihariprasanth",
-  "updatedAt": "2026-12-29T12:29:12Z",
+  "updatedAt": "2026-12-30T10:52:39Z",
   "solved": {
     "all": 489,
     "easy": 201,
@@ -14,13 +14,12 @@ window.LEETCODE_DATA = {
   "calendars": {
     "current": {
       "label": "Current",
-      "start": "2025-12-30",
-      "end": "2026-12-29",
-      "totalSubmissions": 673,
-      "totalActiveDays": 364,
+      "start": "2025-12-31",
+      "end": "2026-12-30",
+      "totalSubmissions": 672,
+      "totalActiveDays": 363,
       "maxStreak": 358,
       "days": {
-        "2025-12-30": 1,
         "2026-01-01": 1,
         "2026-01-02": 1,
         "2026-01-03": 1,
