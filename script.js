@@ -570,7 +570,7 @@
     if (lcData.solved && lcSolvedBadges) {
       const { all = 0, easy = 0, medium = 0, hard = 0 } = lcData.solved;
       lcSolvedBadges.innerHTML =
-        `<span><strong style="color:#f6f6f8">${all}</strong> Solved</span>` +
+        `<span><strong style="color:#f3f7ff">${all}</strong> Solved</span>` +
         `<span class="lc-diff-easy">Easy ${easy}</span>` +
         `<span class="lc-diff-med">Med ${medium}</span>` +
         `<span class="lc-diff-hard">Hard ${hard}</span>`;
@@ -744,5 +744,143 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 860) closeMobileNav();
     }, { passive: true });
+  }
+
+  // ===== Premium #007EFF Interactive Click Ripple, Spark Burst, 3D Tilt & Spotlight =====
+  const reduceMotionPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Soft cursor spotlight behind the midnight obsidian canvas
+  if (!reduceMotionPref && finePointer) {
+    const spot = document.createElement('div');
+    spot.className = 'cursor-spotlight';
+    spot.setAttribute('aria-hidden', 'true');
+    document.body.prepend(spot);
+    let spotRaf = 0;
+    let sx = window.innerWidth * 0.5;
+    let sy = 180;
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        sx = e.clientX;
+        sy = e.clientY;
+        if (!spotRaf) {
+          spotRaf = requestAnimationFrame(() => {
+            spot.style.setProperty('--spot-x', `${sx}px`);
+            spot.style.setProperty('--spot-y', `${sy}px`);
+            spotRaf = 0;
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 2. Ripple wave + 8-dot electric azure spark burst on clicks
+  const spawnRipple = (target, clientX, clientY) => {
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height, 44);
+    const rip = document.createElement('span');
+    rip.className = 'click-ripple';
+    rip.style.width = `${size}px`;
+    rip.style.height = `${size}px`;
+    rip.style.left = `${clientX - rect.left - size / 2}px`;
+    rip.style.top = `${clientY - rect.top - size / 2}px`;
+    if (getComputedStyle(target).position === 'static') {
+      target.style.position = 'relative';
+    }
+    if (getComputedStyle(target).overflow === 'visible') {
+      target.style.overflow = 'hidden';
+    }
+    target.appendChild(rip);
+    setTimeout(() => rip.remove(), 580);
+  };
+
+  const spawnClickSparks = (clientX, clientY) => {
+    const layer = document.createElement('div');
+    layer.className = 'click-spark-layer';
+    layer.style.left = `${clientX}px`;
+    layer.style.top = `${clientY}px`;
+    const palette = ['#007eff', '#4da3ff', '#80c2ff', '#38bdf8', '#ffffff'];
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.3;
+      const dist = 24 + Math.random() * 20;
+      const dot = document.createElement('span');
+      dot.className = 'click-spark';
+      dot.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+      dot.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+      dot.style.setProperty('--spark-color', palette[i % palette.length]);
+      layer.appendChild(dot);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 560);
+  };
+
+  if (!reduceMotionPref) {
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest(
+        '.btn, .nav-resume-btn, .pill, .action-link, .action-btn, .mode-tab, .lc-year-btn, .mobile-nav-toggle, .modal-close, .mobile-nav-drawer a'
+      );
+      if (btn) {
+        spawnRipple(btn, e.clientX, e.clientY);
+        if (btn.classList.contains('pill') || btn.classList.contains('mode-tab')) {
+          btn.classList.remove('pop-anim');
+          void btn.offsetWidth;
+          btn.classList.add('pop-anim');
+        }
+        spawnClickSparks(e.clientX, e.clientY);
+      } else if (e.target.closest('.lc-cell:not(.spacer)')) {
+        spawnClickSparks(e.clientX, e.clientY);
+      }
+    });
+  }
+
+  // 3. Subtle 3D tilt + inner azure edge spotlight on desktop cards
+  if (!reduceMotionPref && finePointer) {
+    const TILT_SEL = '.proj-card, .stat-card, .cert-card, .skill-group';
+    let activeCard = null;
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest(TILT_SEL);
+        if (activeCard && activeCard !== card) {
+          activeCard.style.transform = '';
+          activeCard = null;
+        }
+        if (!card) return;
+        activeCard = card;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--card-mx', `${px * 100}%`);
+        card.style.setProperty('--card-my', `${py * 100}%`);
+        const rotY = (px - 0.5) * 6;
+        const rotX = (0.5 - py) * 5;
+        card.style.transform = `perspective(760px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+      },
+      { passive: true }
+    );
+    document.addEventListener('pointerleave', () => {
+      if (activeCard) {
+        activeCard.style.transform = '';
+        activeCard = null;
+      }
+    });
+  }
+
+  // 4. Staggered card entrance whenever #projectsGrid re-renders on filter/search
+  const projGridEl = document.getElementById('projectsGrid');
+  if (!reduceMotionPref && projGridEl) {
+    const animateCards = () => {
+      projGridEl.querySelectorAll('.proj-card').forEach((card, i) => {
+        card.classList.remove('card-enter');
+        card.style.animationDelay = `${Math.min(i, 10) * 35}ms`;
+        void card.offsetWidth;
+        card.classList.add('card-enter');
+      });
+    };
+    const mo = new MutationObserver(() => animateCards());
+    mo.observe(projGridEl, { childList: true });
+    animateCards();
   }
 })();
