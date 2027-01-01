@@ -2085,3 +2085,81 @@ body::before {
   }
   .cursor-spotlight { display: none; }
 }
+
+/* ===== Crisp Inline Tech Stack & Domain SVG Logo Badges ===== */
+.domain-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.domain-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.domain-ico svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.proj-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.proj-title-row h3 {
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.modal-title-row {
+  margin: 10px 0 8px;
+}
+
+.proj-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(0, 126, 255, 0.11);
+  border: 1px solid rgba(102, 179, 255, 0.24);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.proj-tech-badge svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chip-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.chip-ico svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}

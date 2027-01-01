@@ -245,17 +245,31 @@
     });
   };
 
+  const techIcons = window.TECH_ICONS || { domainSvg: () => '', techSvg: () => '' };
+  const renderChip = (s) => {
+    const svg = techIcons.techSvg(s);
+    return `<span class="chip">${svg ? `<span class="chip-ico">${svg}</span>` : ''}${esc(s)}</span>`;
+  };
+  const renderDomainTag = (domain, stack) => {
+    const svg = techIcons.domainSvg(domain, stack);
+    return `<span class="domain-tag">${svg ? `<span class="domain-ico">${svg}</span>` : ''}${esc(domain)}</span>`;
+  };
+
   const openModal = (proj) => {
     const liveHtml = proj.live
       ? `<a class="action-link live" href="${esc(proj.live)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`
       : '';
+    const titleSvg = techIcons.domainSvg(proj.domain, proj.stack);
     modalBody.innerHTML = `
-      <span class="domain-tag">${esc(proj.domain)}</span>
-      <h3>${esc(proj.title)}</h3>
+      ${renderDomainTag(proj.domain, proj.stack)}
+      <div class="proj-title-row modal-title-row">
+        <span class="proj-tech-badge" aria-hidden="true">${titleSvg}</span>
+        <h3>${esc(proj.title)}</h3>
+      </div>
       <p style="color:var(--ink-soft);margin:0 0 12px">${esc(proj.summary)}</p>
       <div class="proj-metric">${esc(proj.metric)}</div>
       <ul>${proj.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-      <div class="chip-row">${proj.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      <div class="chip-row">${proj.stack.map(renderChip).join('')}</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
         ${liveHtml}
         <a class="action-link" href="${esc(proj.source)}" target="_blank" rel="noopener noreferrer">View Source ↗</a>
@@ -313,16 +327,20 @@
         const liveBtn = p.live
           ? `<a class="action-link live" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`
           : '';
+        const titleSvg = techIcons.domainSvg(p.domain, p.stack);
         return `
           <article class="proj-card" style="animation-delay:${Math.min(idx * 40, 240)}ms">
             <div class="proj-meta">
-              <span class="domain-tag">${esc(p.domain)}</span>
+              ${renderDomainTag(p.domain, p.stack)}
               ${liveBadge}
             </div>
-            <h3>${esc(p.title)}</h3>
+            <div class="proj-title-row">
+              <span class="proj-tech-badge" title="${esc(p.domain)} stack logo" aria-hidden="true">${titleSvg}</span>
+              <h3>${esc(p.title)}</h3>
+            </div>
             <p class="proj-desc">${esc(p.summary)}</p>
             <div class="proj-metric">${esc(p.metric)}</div>
-            <div class="chip-row">${p.stack.slice(0, 5).map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+            <div class="chip-row">${p.stack.slice(0, 5).map(renderChip).join('')}</div>
             <div class="card-actions">
               ${liveBtn}
               <a class="action-link" href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
