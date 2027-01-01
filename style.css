@@ -1872,6 +1872,18 @@ a { color: inherit; }
 }
 
 
+@media (max-width: 520px) {
+  .search-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .result-count {
+    text-align: right;
+  }
+}
+
+
 /* ===== Premium #007EFF Visual Polish, Motion & Click Effects ===== */
 
 /* Subtle ambient dot-matrix grid behind canvas (clipped cleanly, zero overflow) */
