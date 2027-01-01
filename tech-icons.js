@@ -10,8 +10,18 @@
 
   function iconKeyForTech(raw) {
     const s = String(raw || '').toLowerCase().trim();
+    if (s.includes('gke')) return 'gke';
+    if (s.includes('kubernetes')) return 'kubernetes';
+    if (s.includes('pub/sub') || s.includes('pubsub')) return 'pubsub';
+    if (s.includes('cloud storage') || s.includes('gcs')) return 'cloud_storage';
+    if (s.includes('cloud functions')) return 'cloud_functions';
+    if (s.includes('s3')) return 'aws_s3';
+    if (s.includes('lambda')) return 'aws_lambda';
+    if (s.includes('dynamodb')) return 'aws_dynamodb';
+    if (s.includes('sqs')) return 'aws_sqs';
+    if (s.includes('eventbridge')) return 'aws_eventbridge';
+    if (s.includes('chrome')) return 'chrome';
     if (s.includes('aws') || s.includes('amazon')) return 'aws';
-    if (s.includes('gke') || s.includes('kubernetes')) return 'kubernetes';
     if (s.includes('gcp') || s.includes('google cloud')) return 'gcp';
     if (s.includes('cloud run')) return 'cloudrun';
     if (s.includes('iam')) return 'iam';
@@ -57,7 +67,7 @@
     if (s.includes('json')) return 'json';
     if (s.includes('vercel')) return 'vercel';
     if (s.includes('render')) return 'render';
-    if (s.includes('rest') || s.includes('api') || s.includes('eventbridge') || s.includes('sqs')) return 'api';
+    if (s.includes('rest') || s.includes('api')) return 'api';
     if (s.includes('mitre') || s.includes('appsec') || s.includes('sarif') || s.includes('soc') || s.includes('jwt') || s.includes('hmac') || s.includes('csp') || s.includes('rbac') || s.includes('security') || s.includes('ssl')) return 'security';
     if (s.includes('http') || s.includes('rfc') || s.includes('mesh') || s.includes('network')) return 'network';
     if (s.includes('contract') || s.includes('wcag') || s.includes('qa') || s.includes('slo')) return 'qa';

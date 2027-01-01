@@ -3,9 +3,7 @@
 All icons were downloaded directly from official sources and XML/image-verified.
 
 - `api.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/webhook.svg
-- `billing.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/receipt.svg
 - `c.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg
-- `cloudrun.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/cloud-lightning.svg
 - `cmake.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cmake/cmake-original.svg
 - `code.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/code-2.svg
 - `cpp.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg
@@ -21,14 +19,12 @@ All icons were downloaded directly from official sources and XML/image-verified.
 - `github.svg` — https://cdn.simpleicons.org/github/E2E8F0
 - `githubactions.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg
 - `html.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg
-- `iam.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shield-check.svg
 - `java.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg
 - `js.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg
 - `keras.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg
 - `kubernetes.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg
 - `leetcode.svg` — https://cdn.simpleicons.org/leetcode/FFA116
 - `mongodb.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg
-- `monitoring.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/activity.svg
 - `mysql.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg
 - `network.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/globe.svg
 - `node.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg
@@ -51,11 +47,27 @@ All icons were downloaded directly from official sources and XML/image-verified.
 - `vercel.svg` — https://cdn.simpleicons.org/vercel/FFFFFF
 - `vite.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg
 - `vitest.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitest/vitest-original.svg
-- `vpc.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/network.svg
 - `windows.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg
 - `aws.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg (`#252f3e` recolored to `#FFFFFF` for dark theme)
-- `linux.svg` — https://cdn.simpleicons.org/linux/FCC624
 - `owasp.svg` — https://cdn.simpleicons.org/owasp/FFFFFF
 - `json.svg` — https://cdn.simpleicons.org/json/CBD5E1
 - `zarthi.svg` — https://zarthi.com/assets/zarthi-logo.svg
 - `emertxe.png` — https://cdn-ilbnbgd.nitrocdn.com/DmbmBmOWioNwhwhvqRywPErjVBHKZywW/assets/images/optimized/rev-3488c37/www.emertxe.com/wp-content/uploads/2023/09/Emertxe_Website_Logo.png
+
+## Upgraded OG Cloud, AWS, Browser & Linux SVGs
+- `aws_dynamodb.svg` — https://raw.githubusercontent.com/glincker/thesvg/main/public/icons/aws-amazon-dynamodb/default.svg
+- `aws_eventbridge.svg` — https://raw.githubusercontent.com/glincker/thesvg/main/public/icons/aws-amazon-eventbridge/default.svg
+- `aws_lambda.svg` — https://raw.githubusercontent.com/glincker/thesvg/main/public/icons/aws-aws-lambda/default.svg
+- `aws_s3.svg` — https://raw.githubusercontent.com/glincker/thesvg/main/public/icons/aws-amazon-simple-storage-service/default.svg
+- `aws_sqs.svg` — https://raw.githubusercontent.com/glincker/thesvg/main/public/icons/aws-amazon-simple-queue-service/default.svg
+- `billing.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/billing.svg
+- `chrome.svg` — https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chrome/chrome-original.svg
+- `cloud_functions.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/cloud_functions.svg
+- `cloud_storage.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/cloud_storage.svg
+- `cloudrun.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/cloud_run.svg
+- `gke.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/google_kubernetes_engine.svg
+- `iam.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/identity_and_access_management.svg
+- `linux.svg` — https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg
+- `monitoring.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/cloud_monitoring.svg
+- `pubsub.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/pubsub.svg
+- `vpc.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/virtual_private_cloud.svg
