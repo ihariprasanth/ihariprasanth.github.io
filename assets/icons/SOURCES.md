@@ -71,3 +71,11 @@ All icons were downloaded directly from official sources and XML/image-verified.
 - `monitoring.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/cloud_monitoring.svg
 - `pubsub.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/pubsub.svg
 - `vpc.svg` — https://raw.githubusercontent.com/AwesomeLogos/google-cloud-icons/main/docs/images/virtual_private_cloud.svg
+
+## Certification & Issuer SVGs
+- `freecodecamp.svg` — https://cdn.simpleicons.org/freecodecamp/FFFFFF
+- `infosys.svg` — https://cdn.simpleicons.org/infosys/007CC3
+- `ibm.svg` — https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg
+- `deloitte.svg` — https://www2.deloitte.com/content/dam/assets/logos/deloitte.svg (black text recolored #FFFFFF for dark theme, green dot unchanged)
+- `analytics.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/bar-chart-3.svg
+- `nptel.svg` — https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/graduation-cap.svg
