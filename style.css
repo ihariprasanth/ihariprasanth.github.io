@@ -2305,8 +2305,8 @@ body::before {
 
 .cert-issuer-logo img.wide {
   width: auto;
-  height: 15px;
-  max-width: 52px;
+  height: 18px;
+  max-width: 64px;
 }
 
 .cert-issuer-logo img.wide-sm {
