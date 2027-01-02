@@ -1,6 +1,6 @@
 window.LEETCODE_DATA = {
   "username": "ihariprasanth",
-  "updatedAt": "2027-01-01T11:16:44Z",
+  "updatedAt": "2027-01-02T10:30:55Z",
   "solved": {
     "all": 494,
     "easy": 206,
@@ -9,18 +9,18 @@ window.LEETCODE_DATA = {
   },
   "activeYears": [
     2025,
-    2026
+    2026,
+    2027
   ],
   "calendars": {
     "current": {
       "label": "Current",
-      "start": "2026-01-02",
-      "end": "2027-01-01",
-      "totalSubmissions": 684,
-      "totalActiveDays": 364,
-      "maxStreak": 360,
+      "start": "2026-01-03",
+      "end": "2027-01-02",
+      "totalSubmissions": 689,
+      "totalActiveDays": 365,
+      "maxStreak": 362,
       "days": {
-        "2026-01-02": 1,
         "2026-01-03": 1,
         "2026-01-04": 1,
         "2026-01-06": 5,
@@ -382,7 +382,9 @@ window.LEETCODE_DATA = {
         "2026-12-28": 1,
         "2026-12-29": 3,
         "2026-12-30": 1,
-        "2026-12-31": 12
+        "2026-12-31": 12,
+        "2027-01-01": 3,
+        "2027-01-02": 3
       }
     },
     "2025": {
@@ -846,6 +848,18 @@ window.LEETCODE_DATA = {
         "2026-12-29": 3,
         "2026-12-30": 1,
         "2026-12-31": 12
+      }
+    },
+    "2027": {
+      "label": "2027",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "totalSubmissions": 6,
+      "totalActiveDays": 2,
+      "maxStreak": 2,
+      "days": {
+        "2027-01-01": 3,
+        "2027-01-02": 3
       }
     }
   }
